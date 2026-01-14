@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hema Malini S — Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Sticky Navbar -->
+  <header class="site-header">
+    <nav class="nav">
+      <a href="#home" class="brand">Hema Malini S</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <button id="themeToggle" class="toggle-btn" aria-label="Toggle theme">
+        <img id="themeIcon" src="assets/moon.png" alt="Toggle theme">
+      </button>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="hero">
+    <div class="container hero-inner">
+      <h1 class="hero-name reveal">Hema Malini S</h1>
+      <p class="hero-role reveal">UI Designer | Java developer</p>
+      <p class="hero-intro reveal">
+       I am a Java Developer and UI Designer dedicated to bridging the gap between robust logic and intuitive aesthetics. I specialize in building scalable backend systems while crafting seamless, user-centric interfaces where performance meets pixel-perfect design.
+      </p>
+      <a class="resume-btn" href="assets/resume.pdf" download>Download Resume</a>
+    </div>
+    <!-- Floating shapes -->
+    <div class="shape s1"></div>
+    <div class="shape s2"></div>
+    <div class="shape s3"></div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="section">
+    <div class="container">
+      <h2 class="section-title">About</h2>
+      <div class="about-grid">
+        <img src="assets/myphoto.jpeg" alt="Hema Malini portrait" class="avatar">
+        <div class="about-content">
+          <p class="about-text">
+            I’m a UI designer and java developer who enjoys creating visually appealing User Interfaces . I focus on clarity,
+            performance, and simple interactions that feel good.
+          </p>
+
+          <div class="education">
+            <h3 class="subheading">Education</h3>
+            <ul class="edu-list">
+              <li class="edu-item">
+                <span class="edu-school">St. Anne's Girls Higher Secondary School</span>
+                <span class="edu-detail">10th — 94.2%</span>
+              </li>
+              <li class="edu-item">
+                <span class="edu-school">Chennai Girls Higher Secondary School</span>
+                <span class="edu-detail">12th — 94.11%</span>
+              </li>
+              <li class="edu-item">
+                <span class="edu-school">Dhaanish Ahmed College of Engineering</span>
+                <span class="edu-detail">UG — 85.31%</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="interests">
+            <h3 class="subheading">Interests</h3>
+            <div id="interestBox" class="interest-box" tabindex="0">
+              <span id="interestText">UI Designing</span>
+            </div>
+            <p class="interest-hint">Hover or click to cycle through interests</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="section">
+    <div class="container">
+      <h2 class="section-title">Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-card">HTML</div>
+        <div class="skill-card">CSS</div>
+        <div class="skill-card">JavaScript</div>
+        <div class="skill-card">Java</div>
+        <div class="skill-card">SQL</div>
+        <div class="skill-card">JDBC</div>
+        <div class="skill-card">Servlets</div>
+        <div class="skill-card">Hibernate</div>
+        <div class="skill-card">React js</div>
+        <div class="skill-card">Spring</div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- Certifications (Carousel) -->
+  <section id="certifications" class="section">
+    <div class="container">
+      <h2 class="section-title">Certifications</h2>
+      <div class="carousel">
+        <button class="carousel-btn prev" aria-label="Previous">‹</button>
+        <div class="carousel-viewport">
+          <div class="carousel-track">
+            <div class="slide">
+              <img src="assets/nptel-java.jpg" alt="Certificate 1">
+              <p class="slide-caption">Certification 1</p>
+            </div>
+            <div class="slide">
+              <img src="assets/farmdirect.jpg" alt="Certificate 2">
+              <p class="slide-caption">Certification 2</p>
+            </div>
+            <div class="slide">
+              <img src="assets/ethical-nptel.jpg" alt="Certificate 3">
+              <p class="slide-caption">Certification 3</p>
+            </div>
+          </div>
+        </div>
+        <button class="carousel-btn next" aria-label="Next">›</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section">
+    <div class="container">
+      <h2 class="section-title">Contact</h2>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <p><strong>Email:</strong> hemamalini1707@gmail.com</p>
+          <p><strong>Phone:</strong> 9345656871</p>
+          <p><strong>GitHub:</strong> <a href="https://github.com/your-github" target="_blank">github.com/your-github</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> Hema Malini S</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
