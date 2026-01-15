@@ -51,7 +51,7 @@ body {
   left: 0;
   width: 100%;           /* full width */
   z-index: 1000;
-  background-color: rgba(245, 235, 224, 0.95);
+  background-color: lightgray;
   backdrop-filter: blur(6px);
   border-bottom: 1px solid rgba(0,0,0,0.08);
 }
