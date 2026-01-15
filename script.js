@@ -4,7 +4,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
 /* Theme toggle with sun/moon images */
 const themeToggle = document.getElementById('themeToggle');
 const themeIcon = document.getElementById('themeIcon');
-let isLight = false; // start in earthy (light) mode off
+let isLight = false;
 
 themeToggle.addEventListener('click', () => {
   isLight = !isLight;
@@ -12,7 +12,7 @@ themeToggle.addEventListener('click', () => {
   themeIcon.src = isLight ? 'assets/sun.png' : 'assets/moon.png';
 });
 
-// Light mode overrides (simple class toggle)
+// Light mode overrides
 const style = document.createElement('style');
 style.innerHTML = `
   .light-mode {
@@ -36,7 +36,7 @@ style.innerHTML = `
 `;
 document.head.appendChild(style);
 
-/* Interests cycling (hover or click) */
+/* Interests cycling */
 const interests = ['UI Designing', 'Problem Solving'];
 const interestBox = document.getElementById('interestBox');
 const interestText = document.getElementById('interestText');
@@ -52,14 +52,14 @@ interestBox.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' || e.key === ' ') cycleInterest();
 });
 
-/* Skills cards: click to zoom (toggle active) */
+/* Skills cards: click to zoom */
 document.querySelectorAll('.skill-card').forEach(card => {
   card.addEventListener('click', () => {
     card.classList.toggle('active');
   });
 });
 
-/* Certifications carousel (centered, smoother) */
+/* Certifications carousel */
 const track = document.querySelector('.carousel-track');
 const slides = Array.from(document.querySelectorAll('.slide'));
 const prevBtn = document.querySelector('.prev');
@@ -67,12 +67,14 @@ const nextBtn = document.querySelector('.next');
 let currentIndex = 0;
 
 function updateCarousel() {
-  const offset = -currentIndex * 100; // percentage
+  const offset = -currentIndex * 100;
   track.style.transform = `translateX(${offset}%)`;
-  // simple fade effect by adjusting opacity
-  slides.forEach((s, i) => s.style.opacity = i === currentIndex ? '1' : '0.92');
+  slides.forEach((s, i) => {
+    s.style.opacity = i === currentIndex ? '1' : '0.6';
+  });
 }
 
+// Button controls
 prevBtn.addEventListener('click', () => {
   currentIndex = (currentIndex - 1 + slides.length) % slides.length;
   updateCarousel();
@@ -82,20 +84,11 @@ nextBtn.addEventListener('click', () => {
   updateCarousel();
 });
 
-// Auto-advance every 6s (promise + async)
-function autoAdvance() {
-  return new Promise(resolve => {
-    setTimeout(() => {
-      currentIndex = (currentIndex + 1) % slides.length;
-      updateCarousel();
-      resolve();
-    }, 6000);
-  });
-}
-async function startAutoCarousel() {
+// Auto-advance every 6s
+setInterval(() => {
+  currentIndex = (currentIndex + 1) % slides.length;
   updateCarousel();
-  while (true) {
-    await autoAdvance();
-  }
-}
-startAutoCarousel();
+}, 6000);
+
+// Initialize
+updateCarousel();
